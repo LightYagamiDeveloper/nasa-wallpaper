@@ -1,0 +1,6 @@
+organization=lightyagami28
+projectKey=LightYagami28_nasa-wallpaper
+serverUrl=https://sonarcloud.io
+dashboardUrl=https://sonarcloud.io/dashboard?id=LightYagami28_nasa-wallpaper
+ceTaskId=AaH-dhGjzDYpeCwXF1f-
+ceTaskUrl=https://sonarcloud.io/api/ce/task?id=AaH-dhGjzDYpeCwXF1f-
