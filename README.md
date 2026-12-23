@@ -16,6 +16,19 @@ Strumento leggero che imposta come sfondo del desktop un'immagine NASA. Le sorge
 
 ![Example](https://images-assets.nasa.gov/image/iss040e008244/iss040e008244~small.jpg)
 
+## Stato
+
+Copia standalone mantenuta da Light Yagami, versione `2.1.3` (`Cargo.toml`),
+derivata dall'upstream [davidpob99/nasa-wallpaper](https://github.com/davidpob99/nasa-wallpaper).
+Le release ufficiali restano quelle dell'upstream; qui possono esserci
+modifiche locali (dipendenze, CI, script debian/AUR).
+
+## Requisiti
+
+- Rust stabile, edizione 2021 (`Cargo.toml`).
+- Un desktop supportato (vedi sotto) per impostare lo sfondo.
+- Connessione HTTPS verso science.nasa.gov, images-api.nasa.gov o Unsplash.
+
 ## Piattaforme supportate
 
 - Windows, macOS
@@ -34,11 +47,32 @@ Richiede Rust con edizione 2021 o successiva.
 
 ```bash
 cargo build --release
+```
+
+Il binario viene creato in `target/release/`.
+
+## Test
+
+```bash
 cargo test
 cargo clippy --all-targets -- -D warnings
 ```
 
-Il binario viene creato in `target/release/`.
+I test sono in `src/tests.rs` (con `mockito` per le risposte HTTP finte). La CI
+GitHub Actions (`.github/workflows/ci.yml`) compila e testa su Linux, Windows e
+macOS (x86_64, i686, aarch64/arm) e produce gli archivi della release.
+
+## Struttura
+
+```
+src/main.rs            CLI (clap): apod, nasa_image, unsplash, status, license
+src/tests.rs           test unitari (mockito)
+src/text_renderer.rs   rendering del testo APOD
+aur/                   PKGBUILD e .SRCINFO per Arch Linux
+debian/                file di packaging Debian
+vagrant-boxes/         box Vagrant per i test (es. mint-cinnamon-22)
+.github/workflows/     CI multipiattaforma, SonarCloud e build per OS
+```
 
 ## Uso
 
@@ -82,6 +116,17 @@ Per le segnalazioni di sicurezza vedi [SECURITY.md](SECURITY.md).
 ## Licenza
 
 Apache License 2.0. Vedi [LICENSE](LICENSE) e [NOTICE.md](NOTICE.md).
+
+## Crediti
+
+- Progetto originale: **nasa-wallpaper** di David Población Criado
+  (davidpob99) e contributori,
+  <https://github.com/davidpob99/nasa-wallpaper>, licenza Apache-2.0
+  (Copyright 2019-2026 David Población Criado, vedi [NOTICE.md](NOTICE.md)).
+- Copia standalone mantenuta da Light Yagami
+  ([@LightYagami28](https://github.com/LightYagami28)).
+- Immagini e metadati: NASA (APOD, NASA Image and Video Library) e account
+  Unsplash di NASA; nessuna affiliazione con NASA o Unsplash.
 
 ## Altri documenti
 
