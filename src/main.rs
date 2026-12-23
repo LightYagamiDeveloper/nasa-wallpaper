@@ -359,7 +359,6 @@ fn pagina_casuale(
     parametri: &NasaImageQuery<'_>,
     total_hits: usize,
 ) -> WallpaperResult<Vec<serde_json::Value>> {
-    // 100 risultati per pagina: page_count è almeno 1.
     let page_count = total_hits.div_ceil(100).min(101);
     let mut rng = rand::rng();
     let index_page = rng.random_range(0..page_count) as u32;
@@ -566,8 +565,6 @@ fn cli() -> Command {
                         .value_name("DATE")
                         .help("Date of the APOD. Format: YYYY-MM-DD (default: today)"),
                 )
-                // Deprecata: la nuova API APOD non richiede chiave. Mantenuta
-                // nascosta per compatibilità degli script esistenti.
                 .arg(
                     Arg::new("key")
                         .short('k')

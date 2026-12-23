@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# NASA Wallpaper Setter for Linux & WSL
-# Nessun segreto hardcoded, nessun errore soppresso, input validati.
 
 set -Eeuo pipefail
 
@@ -11,7 +9,6 @@ TEMP_DIR="${TMPDIR:-/tmp}/nasa-wallpaper"
 HTTP_TIMEOUT=20
 DOWNLOAD_TIMEOUT=30
 MAX_REDIRS=5
-# La NASA Image Library restituisce al massimo 100 pagine da 100 risultati.
 MAX_PAGES=100
 TEMP_FILES=()
 NEW_TEMP=''
@@ -118,15 +115,11 @@ date_code() {
     fi
 }
 
-# Crea un file temporaneo in NEW_TEMP e lo registra per la pulizia in uscita.
-# Va chiamata senza $(...): in una subshell la registrazione andrebbe persa.
 new_temp() {
-    # mktemp con solo il modello XXXXXX: portabile tra GNU, BSD e macOS.
     NEW_TEMP=$(mktemp "${TEMP_DIR}/nasa-wallpaper.XXXXXX") || return 1
     TEMP_FILES+=("$NEW_TEMP")
 }
 
-# Scarica $1 in $2 e verifica che l'host finale, dopo i redirect, sia autorizzato.
 fetch() {
     local url="$1" output="$2" max_time="$3" final_url
     validate_https_url "$url" || return 1
@@ -139,7 +132,6 @@ fetch() {
     fi
 }
 
-# Gira dentro $(...): il file del corpo si rimuove qui, non dalla trap del genitore.
 http_get() {
     local url="$1" body rc=0
     body=$(mktemp "${TEMP_DIR}/nasa-wallpaper.XXXXXX") || return 1
@@ -209,7 +201,6 @@ set_nasa_image() {
     local pages=$(( (total_hits + 99) / 100 ))
     (( pages > 1 )) || pages=1
     (( pages <= MAX_PAGES )) || pages=$MAX_PAGES
-    # Le pagine dell'API partono da 1.
     local page=$(( RANDOM % pages + 1 ))
     local page_response
     page_response=$(http_get "$url&page=$page") || die 'Recupero pagina non riuscito'
@@ -257,7 +248,6 @@ set_wallpaper_from_url() {
     log_info 'Download immagine...'
     fetch "$url" "$download" "$DOWNLOAD_TIMEOUT" || die 'Download immagine non riuscito'
     [[ -s "$download" ]] || die 'File immagine vuoto'
-    # Lo sfondo resta in cache: il desktop lo legge anche dopo la fine dello script.
     mv -f -- "$download" "$filename" || die "Salvataggio immagine non riuscito: $filename"
 
     if grep -qi microsoft /proc/version 2>/dev/null && command -v powershell.exe >/dev/null 2>&1; then
