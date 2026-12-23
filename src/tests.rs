@@ -30,7 +30,6 @@ fn fixture() -> Apod {
     serde_json::from_str(APOD_FIXTURE).expect("fixture APOD valida")
 }
 
-// --- parse_apod_date ---
 
 #[test]
 fn parse_apod_date_accepts_padded_date() {
@@ -60,7 +59,6 @@ fn parse_apod_date_rejects_impossible_date() {
     assert!(parse_apod_date("2026-13-01").is_err());
 }
 
-// --- apod_date_code ---
 
 #[test]
 fn apod_date_code_uses_yymmdd() {
@@ -69,7 +67,6 @@ fn apod_date_code_uses_yymmdd() {
     assert_eq!(apod_date_code(date(2000, 1, 1)), "000101");
 }
 
-// --- html_to_text ---
 
 #[test]
 fn html_to_text_removes_explanation_label() {
@@ -122,7 +119,6 @@ fn html_to_text_passes_plain_text_through() {
     assert_eq!(html_to_text(""), "");
 }
 
-// --- low_res_url ---
 
 #[test]
 fn low_res_url_replaces_query_on_dynamic_images() {
@@ -146,7 +142,6 @@ fn low_res_url_leaves_other_urls_unchanged() {
     assert_eq!(low_res_url(url), url);
 }
 
-// --- Apod::image_url ---
 
 #[test]
 fn image_url_returns_hdurl_by_default() {
@@ -167,7 +162,6 @@ fn image_url_is_none_without_hdurl() {
     assert_eq!(apod.image_url(true), None);
 }
 
-// --- Deserializzazione ---
 
 #[test]
 fn deserializes_real_api_response() {
@@ -206,7 +200,6 @@ fn deserializes_response_with_null_optional_fields() {
     assert_eq!(apod.hdurl, None);
 }
 
-// --- Display ---
 
 #[test]
 fn display_prints_plain_text() {
@@ -223,7 +216,6 @@ fn display_prints_plain_text() {
     assert!(!out.contains("&amp;"));
 }
 
-// --- get_apod (mock HTTP) ---
 
 #[test]
 fn get_apod_requests_date_code_and_parses_response() {
@@ -298,7 +290,6 @@ fn get_apod_fails_when_server_is_unreachable() {
     assert!(get_apod("http://127.0.0.1:1", date(2026, 9, 29)).is_err());
 }
 
-// --- CLI ---
 
 #[test]
 fn cli_parses_apod_date_and_low() {
@@ -367,7 +358,6 @@ fn cli_exposes_status_health_check() {
     assert_eq!(matches.subcommand_name(), Some("status"));
 }
 
-// --- Sicurezza URL e validazione ---
 
 #[test]
 fn url_immagine_sicura_accetta_solo_https_autorizzato() {
