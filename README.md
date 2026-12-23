@@ -64,7 +64,7 @@ macOS (x86_64, i686, aarch64/arm) e produce gli archivi della release.
 
 ## Struttura
 
-```
+```text
 src/main.rs            CLI (clap): apod, nasa_image, unsplash, status, license
 src/tests.rs           test unitari (mockito)
 src/text_renderer.rs   rendering del testo APOD
