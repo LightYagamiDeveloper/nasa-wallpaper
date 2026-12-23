@@ -1,4 +1,4 @@
-﻿[package]
+[package]
 name = "nasa-wallpaper"
 description = "Change your desktop background with a NASA image"
 version = "2.1.3"
