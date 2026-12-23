@@ -13,6 +13,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- README: indice dei contenuti e badge CI di questo repository.
 - All external-data paths return `Result` instead of panicking on network, parsing or shape errors.
 - Typed `NasaImageQuery` replaces the long argument list.
 - APOD API error messages preserve the machine code and human message without exposing internal details.
