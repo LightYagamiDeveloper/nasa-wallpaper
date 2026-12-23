@@ -7,6 +7,7 @@
 ![AUR Version](https://img.shields.io/aur/version/nasa-wallpaper)
 ![GitHub Downloads](https://img.shields.io/github/downloads/davidpob99/nasa-wallpaper/total)
 ![License](https://img.shields.io/github/license/davidpob99/nasa-wallpaper)
+[![CI](https://github.com/LightYagamiDeveloper/nasa-wallpaper/actions/workflows/ci.yml/badge.svg)](https://github.com/LightYagamiDeveloper/nasa-wallpaper/actions/workflows/ci.yml)
 
 Strumento leggero che imposta come sfondo del desktop un'immagine NASA. Le sorgenti disponibili sono:
 
@@ -15,6 +16,21 @@ Strumento leggero che imposta come sfondo del desktop un'immagine NASA. Le sorge
 - [NASA su Unsplash](https://unsplash.com/@nasa)
 
 ![Example](https://images-assets.nasa.gov/image/iss040e008244/iss040e008244~small.jpg)
+
+## Indice
+
+- [Stato](#stato)
+- [Requisiti](#requisiti)
+- [Piattaforme supportate](#piattaforme-supportate)
+- [Installazione](#installazione)
+- [Build dal sorgente](#build-dal-sorgente)
+- [Test](#test)
+- [Struttura](#struttura)
+- [Uso](#uso)
+- [Sicurezza](#sicurezza)
+- [Licenza](#licenza)
+- [Crediti](#crediti)
+- [Altri documenti](#altri-documenti)
 
 ## Stato
 
