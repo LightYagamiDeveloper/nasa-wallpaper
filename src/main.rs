@@ -8,10 +8,10 @@
 
 pub mod text_renderer;
 
-use jiff::civil::Date;
-use jiff::Timestamp;
 use clap::{Arg, ArgAction, ArgMatches, Command};
 use colored::Colorize;
+use jiff::civil::Date;
+use jiff::Timestamp;
 use rand::Rng;
 use reqwest::Url;
 use std::error::Error;
@@ -244,10 +244,7 @@ fn http_client() -> WallpaperResult<reqwest::blocking::Client> {
 }
 
 /// Scarica un URL e interpreta il corpo come JSON.
-fn json_da_url(
-    client: &reqwest::blocking::Client,
-    url: Url,
-) -> WallpaperResult<serde_json::Value> {
+fn json_da_url(client: &reqwest::blocking::Client, url: Url) -> WallpaperResult<serde_json::Value> {
     let testo = client.get(url).send()?.text()?;
     Ok(serde_json::from_str(&testo)?)
 }
@@ -626,7 +623,10 @@ fn apod_date(sub_matches: &ArgMatches) -> Result<Date, ExitCode> {
     match get_today_est() {
         Ok(date) => Ok(date),
         Err(err) => {
-            eprintln!("{}", format!("Error: data Eastern non valida ({err})").red());
+            eprintln!(
+                "{}",
+                format!("Error: data Eastern non valida ({err})").red()
+            );
             Err(ExitCode::FAILURE)
         }
     }

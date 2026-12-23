@@ -9,9 +9,9 @@
 
 use anyhow::{anyhow, bail, Context, Result};
 use image::{GenericImageView, Rgba, RgbaImage};
+use std::path::{Path, PathBuf};
 use swash::scale::{image::Image, Render, ScaleContext, Scaler, Source};
 use swash::{CacheKey, FontRef, GlyphId};
-use std::path::{Path, PathBuf};
 use tempfile::{Builder, NamedTempFile};
 
 /// Dimensione massima accettata per un'immagine (32 MiB).
@@ -151,7 +151,11 @@ fn render_glyph(scaler: &mut Scaler<'_>, id: GlyphId) -> Option<Image> {
 fn avanzamento(font: FontRef<'_>, id: GlyphId, size: f32) -> f32 {
     let unita = f32::from(font.metrics(&[]).units_per_em);
     let avanzamento = font.glyph_metrics(&[]).advance_width(id) * size / unita;
-    if avanzamento > 0.0 { avanzamento } else { size * 0.6 }
+    if avanzamento > 0.0 {
+        avanzamento
+    } else {
+        size * 0.6
+    }
 }
 
 /// Fonde un pixel bianco sull'immagine in base alla copertura del glyph.
@@ -166,12 +170,7 @@ fn mescola(immagine: &mut RgbaImage, x: i32, y: i32, alpha: u8) {
     immagine.put_pixel(
         x,
         y,
-        Rgba([
-            canale(sfondo[0]),
-            canale(sfondo[1]),
-            canale(sfondo[2]),
-            255,
-        ]),
+        Rgba([canale(sfondo[0]), canale(sfondo[1]), canale(sfondo[2]), 255]),
     );
 }
 
