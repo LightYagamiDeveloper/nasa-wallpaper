@@ -1,5 +1,7 @@
 # nasa-wallpaper
 
+> Basato su nasa-wallpaper di David Población Criado (davidpob99) (https://github.com/davidpob99/nasa-wallpaper), licenza Apache-2.0. Questo repo è la copia standalone mantenuta da Light Yagami.
+
 ![GitHub Release](https://img.shields.io/github/v/release/davidpob99/nasa-wallpaper)
 ![Crates.io Version](https://img.shields.io/crates/v/nasa-wallpaper)
 ![AUR Version](https://img.shields.io/aur/version/nasa-wallpaper)
