@@ -14,11 +14,8 @@
    limitations under the License.
 */
 
-extern crate chrono;
-extern crate chrono_tz;
 extern crate clap;
 extern crate colored;
-extern crate json;
 extern crate rand;
 extern crate reqwest;
 extern crate wallpaper;
@@ -26,11 +23,10 @@ extern crate wallpaper;
 #[macro_use]
 extern crate serde_derive;
 
-use chrono::prelude::*;
-use chrono_tz::Tz;
-use chrono_tz::US::Eastern;
 use clap::{Arg, Command};
 use colored::*;
+use jiff::civil::Date;
+use jiff::tz::TimeZone;
 use rand::RngExt;
 use std::error::Error;
 use std::ffi::OsString;
@@ -150,13 +146,21 @@ impl fmt::Display for NasaImage {
 /// Parses a user-supplied APOD date in `YYYY-MM-DD` format.
 ///
 /// Month and day may be written without zero padding (e.g. `2026-9-3`).
-fn parse_apod_date(date: &str) -> Result<NaiveDate, chrono::ParseError> {
-    NaiveDate::parse_from_str(date.trim(), "%Y-%m-%d")
+fn parse_apod_date(date: &str) -> Result<Date, String> {
+    let s = date.trim();
+    let parts: Vec<&str> = s.split('-').collect();
+    if parts.len() != 3 {
+        return Err(format!("invalid date format: {s}"));
+    }
+    let y: i16 = parts[0].parse().map_err(|_| format!("invalid year: {s}"))?;
+    let m: i8 = parts[1].parse().map_err(|_| format!("invalid month: {s}"))?;
+    let d: i8 = parts[2].parse().map_err(|_| format!("invalid day: {s}"))?;
+    Date::new(y, m, d).map_err(|e| e.to_string())
 }
 
 /// Returns the legacy APOD date code (`YYMMDD`) used by the APOD API routes.
-fn apod_date_code(date: NaiveDate) -> String {
-    date.format("%y%m%d").to_string()
+fn apod_date_code(date: Date) -> String {
+    format!("{:02}{:02}{:02}", date.year() % 100, date.month(), date.day())
 }
 
 /// Converts an HTML fragment from the APOD API into plain terminal text.
@@ -258,7 +262,7 @@ fn low_res_url(url: &str) -> String {
 /// Returns an error if the request fails, the API answers with a non-2xx
 /// status (the API's error message is included when available) or the
 /// response body cannot be deserialized.
-fn get_apod(base_url: &str, date: NaiveDate) -> WallpaperResult<Apod> {
+fn get_apod(base_url: &str, date: Date) -> WallpaperResult<Apod> {
     let request_url = format!(
         "{}/{}",
         base_url.trim_end_matches('/'),
@@ -270,10 +274,10 @@ fn get_apod(base_url: &str, date: NaiveDate) -> WallpaperResult<Apod> {
     if !status.is_success() {
         let body = response.text().unwrap_or_default();
         // Error bodies look like `{"code": "apod_basic_not_found", "message": "APOD not found."}`.
-        let message = match json::parse(&body).ok().and_then(|err| {
-            err["message"]
-                .as_str()
-                .map(|m| format!("{} [{}]", m, err["code"]))
+        let message = match serde_json::from_str::<serde_json::Value>(&body).ok().and_then(|err| {
+            err.get("message")
+                .and_then(|m| m.as_str())
+                .map(|m| format!("{} [{}]", m, err.get("code").and_then(|c| c.as_str()).unwrap_or("")))
         }) {
             Some(detail) => format!("APOD API error ({}): {}", status.as_u16(), detail),
             None => format!("APOD API error ({})", status),
@@ -298,22 +302,22 @@ fn last_nasa_image_page(num_hits: usize) -> usize {
 /// # Errors
 /// Returns an error if the request fails, the API answers with a non-2xx
 /// status (the API's reason is included when available) or the body is not JSON.
-fn fetch_nasa_image_json(url: &str) -> WallpaperResult<json::JsonValue> {
+fn fetch_nasa_image_json(url: &str) -> WallpaperResult<serde_json::Value> {
     let response = reqwest::blocking::get(url)?;
     let status = response.status();
     let body = response.text()?;
     if !status.is_success() {
         // Error bodies look like `{"reason": "Unacceptable value year_start=abc."}`.
-        let reason = json::parse(&body)
+        let reason = serde_json::from_str::<serde_json::Value>(&body)
             .ok()
-            .and_then(|err| err["reason"].as_str().map(str::to_owned));
+            .and_then(|err| err.get("reason").and_then(|v| v.as_str()).map(str::to_owned));
         let message = match reason {
             Some(reason) => format!("NASA Image API error ({}): {}", status.as_u16(), reason),
             None => format!("NASA Image API error ({})", status),
         };
         return Err(message.into());
     }
-    Ok(json::parse(&body)?)
+    Ok(serde_json::from_str(&body)?)
 }
 
 /// Fetches a random image from the NASA Image and Video Library.
@@ -364,8 +368,8 @@ fn get_nasa_image(
 
     let search = fetch_nasa_image_json(&request_url)?;
     let num_hits = search["collection"]["metadata"]["total_hits"]
-        .as_usize()
-        .ok_or("Unexpected NASA Image API response: missing total_hits")?;
+        .as_u64()
+        .ok_or("Unexpected NASA Image API response: missing total_hits")? as usize;
 
     println!("Number of results: {}, {}", num_hits, request_url);
     if num_hits == 0 {
@@ -377,7 +381,7 @@ fn get_nasa_image(
     let results = fetch_nasa_image_json(&format!("{request_url}&page={page}"))?;
 
     // The page may hold fewer items than the page size.
-    let items = &results["collection"]["items"];
+    let items = results["collection"]["items"].as_array().ok_or("Unexpected NASA Image API response: missing items")?;
     if items.is_empty() {
         return Err(format!("The NASA Image API returned no items for page {page}").into());
     }
@@ -388,13 +392,12 @@ fn get_nasa_image(
         .as_str()
         .ok_or("Unexpected NASA Image API response: missing href")?;
     let collection = fetch_nasa_image_json(collection_url)?;
-    let url = collection[0]
-        .as_str()
+    let url = collection.as_array().and_then(|a| a.first()).and_then(|v| v.as_str())
         .ok_or("The selected NASA image has no files")?
         .to_owned();
 
     // Metadata is only displayed, so a missing field is not an error.
-    let field = |name: &str| data[name].as_str().unwrap_or_default().to_owned();
+    let field = |name: &str| data.get(name).and_then(|v| v.as_str()).unwrap_or_default().to_owned();
 
     Ok(NasaImage {
         nasa_id: field("nasa_id"),
@@ -432,9 +435,11 @@ fn print_license() {
 ///
 /// The APOD "day" is keyed off US Eastern time, so using this avoids fetching
 /// "tomorrow" in other time zones.
-fn get_today_est() -> (i32, u32, u32) {
-    let est_now: DateTime<Tz> = Utc::now().with_timezone(&Eastern);
-    (est_now.year(), est_now.month(), est_now.day())
+fn get_today_est() -> (i16, i8, i8) {
+    let tz = TimeZone::get("America/New_York").expect("valid timezone");
+    let now = jiff::Zoned::now().with_time_zone(tz);
+    let d = now.date();
+    (d.year(), d.month(), d.day())
 }
 
 /// Builds the CLI definition (commands/flags) for `nasa-wallpaper`.
@@ -587,7 +592,7 @@ fn main() {
                 },
                 None => {
                     let (year, month, day) = get_today_est();
-                    NaiveDate::from_ymd_opt(year, month, day).expect("valid date")
+                    Date::new(year, month, day).expect("valid date")
                 }
             };
             if sub_matches.get_one::<String>("key").is_some() {
