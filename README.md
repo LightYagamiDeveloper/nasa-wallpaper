@@ -1,10 +1,10 @@
 # nasa-wallpaper
 
-[![GitHub Release](https://img.shields.io/github/v/release/davidpob99/nasa-wallpaper)](https://github.com/davidpob99/nasa-wallpaper/releases/latest)
-[![Crates.io Version](https://img.shields.io/crates/v/nasa-wallpaper)](https://crates.io/crates/nasa-wallpaper)
-[![AUR Version](https://img.shields.io/aur/version/nasa-wallpaper)](https://aur.archlinux.org/packages/nasa-wallpaper/)
-[![CI](https://img.shields.io/github/actions/workflow/status/davidpob99/nasa-wallpaper/ci.yml?branch=main&label=CI)](https://github.com/davidpob99/nasa-wallpaper/actions/workflows/ci.yml)
-[![GitHub Downloads](https://img.shields.io/github/downloads/davidpob99/nasa-wallpaper/total)](https://github.com/davidpob99/nasa-wallpaper/releases)
+[![GitHub Release](https://img.shields.io/github/v/release/davidpob99/nasa-wallpaper)][release]
+[![Crates.io Version](https://img.shields.io/crates/v/nasa-wallpaper)][crates]
+[![AUR Version](https://img.shields.io/aur/version/nasa-wallpaper)][aur]
+[![CI](https://img.shields.io/github/actions/workflow/status/davidpob99/nasa-wallpaper/ci.yml?branch=main&label=CI)][ci]
+[![GitHub Downloads](https://img.shields.io/github/downloads/davidpob99/nasa-wallpaper/total)][downloads]
 [![License](https://img.shields.io/github/license/davidpob99/nasa-wallpaper)](LICENSE)
 
 A lightweight tool to automatically set your desktop wallpaper with stunning NASA images.
@@ -15,8 +15,7 @@ You can choose images from:
 
 > The `unsplash` command is no longer available because Unsplash has shut down the service it used.
 
-![Example of a NASA image that can be set as wallpaper](https://images-assets.nasa.gov/image/iss040e008244/iss040e008244~small.jpg)
-
+![Example of a NASA image that can be set as wallpaper][example]
 
 ## Supported Platforms
 
@@ -26,12 +25,12 @@ You can choose images from:
 * **i3** (requires [`feh`](https://feh.finalrewind.org/))
 * Most **Wayland** compositors (requires [`swaybg`](https://github.com/swaywm/swaybg))
 
-
 ## Installation
-- **Crates**: `cargo install nasa-wallpaper`
-- **Manual**: download the executable that matches your operating system and architecture from the [Releases](https://github.com/davidpob99/nasa-wallpaper/releases) page, then run it from a terminal.
-- **Arch Linux**: you can install it directly from the [AUR](https://aur.archlinux.org/packages/nasa-wallpaper/).
 
+- **Crates**: `cargo install nasa-wallpaper`
+- **Manual**: download the executable that matches your operating system and architecture from the
+  [Releases](https://github.com/davidpob99/nasa-wallpaper/releases) page, then run it from a terminal.
+- **Arch Linux**: you can install it directly from the [AUR](https://aur.archlinux.org/packages/nasa-wallpaper/).
 
 ## Build from Source
 
@@ -45,10 +44,9 @@ cargo build --release
 
 The compiled binary will be available under `target/release/`.
 
-
 ## Quick Usage
 
-* Set today’s APOD as wallpaper:
+* Set today's APOD as wallpaper:
 
   ```bash
   nasa-wallpaper apod
@@ -96,11 +94,21 @@ The compiled binary will be available under `target/release/`.
   nasa-wallpaper help
   ```
 
-**Full documentation:** [Wiki – Command Line Help](https://github.com/davidpob99/nasa-wallpaper/wiki/Command%E2%80%90Line-Help)
+**Full documentation:** [Wiki - Command Line Help][wiki-help]
 
 ## Contributing
 
-Contributions are welcome! Please read the [contributing guidelines](CONTRIBUTING.md) before opening a pull request.
+Contributions are welcome! Please read the [contributing guidelines](CONTRIBUTING.md)
+before opening a pull request.
 
 ## License
+
 This project is licensed under the [Apache License 2.0](LICENSE).
+
+[release]: https://github.com/davidpob99/nasa-wallpaper/releases/latest
+[crates]: https://crates.io/crates/nasa-wallpaper
+[aur]: https://aur.archlinux.org/packages/nasa-wallpaper/
+[ci]: https://github.com/davidpob99/nasa-wallpaper/actions/workflows/ci.yml
+[downloads]: https://github.com/davidpob99/nasa-wallpaper/releases
+[example]: https://images-assets.nasa.gov/image/iss040e008244/iss040e008244~small.jpg
+[wiki-help]: https://github.com/davidpob99/nasa-wallpaper/wiki/Command%E2%80%90Line-Help
