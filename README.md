@@ -1,19 +1,21 @@
 # nasa-wallpaper
 
-[![GitHub Release](https://img.shields.io/github/v/release/davidpob99/nasa-wallpaper)][release]
-[![Crates.io Version](https://img.shields.io/crates/v/nasa-wallpaper)][crates]
-[![AUR Version](https://img.shields.io/aur/version/nasa-wallpaper)][aur]
-[![CI](https://img.shields.io/github/actions/workflow/status/davidpob99/nasa-wallpaper/ci.yml?branch=main&label=CI)][ci]
-[![GitHub Downloads](https://img.shields.io/github/downloads/davidpob99/nasa-wallpaper/total)][downloads]
-[![License](https://img.shields.io/github/license/davidpob99/nasa-wallpaper)](LICENSE)
+[![GitHub Release][release-badge]][release]
+[![Crates.io Version][crates-badge]][crates]
+[![AUR Version][aur-badge]][aur]
+[![CI][ci-badge]][ci]
+[![GitHub Downloads][downloads-badge]][downloads]
+[![License][license-badge]](LICENSE)
 
-A lightweight tool to automatically set your desktop wallpaper with stunning NASA images.
+A lightweight tool to automatically set your desktop wallpaper with stunning
+NASA images.
 You can choose images from:
 
 * [APOD (Astronomical Picture of the Day)](https://science.nasa.gov/apod/)
 * [NASA Image Library](https://images.nasa.gov/)
 
-> The `unsplash` command is no longer available because Unsplash has shut down the service it used.
+> The `unsplash` command is no longer available because Unsplash has shut down
+> the service it used.
 
 ![Example of a NASA image that can be set as wallpaper][example]
 
@@ -21,16 +23,21 @@ You can choose images from:
 
 * **Windows**
 * **macOS**
-* **GNOME**, **KDE**, **Cinnamon**, **Unity**, **Budgie**, **XFCE**, **LXDE**, **MATE**, **Deepin**
+* **GNOME**, **KDE**, **Cinnamon**, **Unity**, **Budgie**, **XFCE**, **LXDE**,
+  **MATE**, **Deepin**
 * **i3** (requires [`feh`](https://feh.finalrewind.org/))
-* Most **Wayland** compositors (requires [`swaybg`](https://github.com/swaywm/swaybg))
+* Most **Wayland** compositors (requires
+  [`swaybg`](https://github.com/swaywm/swaybg))
 
 ## Installation
 
 - **Crates**: `cargo install nasa-wallpaper`
-- **Manual**: download the executable that matches your operating system and architecture from the
-  [Releases](https://github.com/davidpob99/nasa-wallpaper/releases) page, then run it from a terminal.
-- **Arch Linux**: you can install it directly from the [AUR](https://aur.archlinux.org/packages/nasa-wallpaper/).
+- **Manual**: download the executable that matches your operating system and
+  architecture from the
+  [Releases](https://github.com/davidpob99/nasa-wallpaper/releases) page, then
+  run it from a terminal.
+- **Arch Linux**: you can install it directly from the
+  [AUR](https://aur.archlinux.org/packages/nasa-wallpaper/).
 
 ## Build from Source
 
@@ -52,43 +59,43 @@ The compiled binary will be available under `target/release/`.
   nasa-wallpaper apod
   ```
 
-* Set the APOD for **March 27, 1999**:
+* Random NASA Image Library image about Mars:
 
   ```bash
-  nasa-wallpaper apod -d 1999-03-27
+  nasa-wallpaper nasa_image -q mars
   ```
 
-* Use a lower resolution version of the APOD image:
+* Random NASA Image Library image about the Apollo 11 mission:
+
+  ```bash
+  nasa-wallpaper nasa_image -q "apollo 11"
+  ```
+
+* Random NASA Image Library image from the James Webb Space Telescope:
+
+  ```bash
+  nasa-wallpaper nasa_image -q jwst
+  ```
+
+* Set the APOD from a specific date:
+
+  ```bash
+  nasa-wallpaper apod -d 2025-03-23
+  ```
+
+* Get the APOD in lower resolution (recommended if your internet is slow):
 
   ```bash
   nasa-wallpaper apod -l
   ```
 
-* Set a random image from the NASA Image Library:
+* Get the image from the 10th of June of 2015 in lower resolution:
 
   ```bash
-  nasa-wallpaper nasa_image
+  nasa-wallpaper apod -d 2015-6-10 -l
   ```
 
-* Set a random image with the keyword *earth*:
-
-  ```bash
-  nasa-wallpaper nasa_image -q earth
-  ```
-
-* Narrow the search with filters such as title, NASA centre or year range:
-
-  ```bash
-  nasa-wallpaper nasa_image --title moon --center JSC --year_start 1969 --year_end 1972
-  ```
-
-* Print the licence:
-
-  ```bash
-  nasa-wallpaper license
-  ```
-
-* Show help:
+* Show all options:
 
   ```bash
   nasa-wallpaper help
@@ -98,17 +105,23 @@ The compiled binary will be available under `target/release/`.
 
 ## Contributing
 
-Contributions are welcome! Please read the [contributing guidelines](CONTRIBUTING.md)
-before opening a pull request.
+Contributions are welcome! Please read the
+[contributing guidelines](CONTRIBUTING.md) before opening a pull request.
 
 ## License
 
 This project is licensed under the [Apache License 2.0](LICENSE).
 
+[release-badge]: https://img.shields.io/github/v/release/davidpob99/nasa-wallpaper
 [release]: https://github.com/davidpob99/nasa-wallpaper/releases/latest
+[crates-badge]: https://img.shields.io/crates/v/nasa-wallpaper
 [crates]: https://crates.io/crates/nasa-wallpaper
+[aur-badge]: https://img.shields.io/aur/version/nasa-wallpaper
 [aur]: https://aur.archlinux.org/packages/nasa-wallpaper/
+[ci-badge]: https://img.shields.io/github/actions/workflow/status/davidpob99/nasa-wallpaper/ci.yml?branch=main&label=CI
 [ci]: https://github.com/davidpob99/nasa-wallpaper/actions/workflows/ci.yml
+[downloads-badge]: https://img.shields.io/github/downloads/davidpob99/nasa-wallpaper/total
 [downloads]: https://github.com/davidpob99/nasa-wallpaper/releases
+[license-badge]: https://img.shields.io/github/license/davidpob99/nasa-wallpaper
 [example]: https://images-assets.nasa.gov/image/iss040e008244/iss040e008244~small.jpg
 [wiki-help]: https://github.com/davidpob99/nasa-wallpaper/wiki/Command%E2%80%90Line-Help

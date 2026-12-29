@@ -73,50 +73,38 @@ pub(crate) fn fetch_nasa_image_json(url: &str) -> WallpaperResult<serde_json::Va
     Ok(serde_json::from_str(&body)?)
 }
 
+/// Search parameters for the NASA Image and Video Library.
+pub(crate) struct NasaImageSearch<'a> {
+    pub(crate) base_url: &'a str,
+    pub(crate) q: &'a str,
+    pub(crate) center: &'a str,
+    pub(crate) location: &'a str,
+    pub(crate) nasa_id: &'a str,
+    pub(crate) photographer: &'a str,
+    pub(crate) title: &'a str,
+    pub(crate) year_start: &'a str,
+    pub(crate) year_end: &'a str,
+}
+
 /// Fetches a random image from the NASA Image and Video Library.
 ///
 /// This performs a search and then chooses a random result from a random page.
 ///
-/// # Arguments
-/// - `base_url`: URL of the search API (normally [`NASA_IMAGE_API_URL`]).
-/// - `q`: Free text search terms.
-/// - `center`: NASA center which published the media.
-/// - `location`: Terms to search for in "Location" fields.
-/// - `nasa_id`: The media asset's NASA ID.
-/// - `photographer`: The primary photographer's name.
-/// - `title`: Terms to search for in "Title" fields.
-/// - `year_start`: Start year for results (`YYYY`).
-/// - `year_end`: End year for results (`YYYY`).
-///
-/// # Returns
-/// A [`NasaImage`] struct containing the selected item's metadata and a direct URL.
-///
 /// # Errors
 /// Returns an error if a request fails, the search yields no results or the
 /// response does not have the expected shape.
-#[allow(clippy::too_many_arguments)]
-pub(crate) fn get_nasa_image(
-    base_url: &str,
-    q: &str,
-    center: &str,
-    location: &str,
-    nasa_id: &str,
-    photographer: &str,
-    title: &str,
-    year_start: &str,
-    year_end: &str,
-) -> WallpaperResult<NasaImage> {
+pub(crate) fn get_nasa_image(search: &NasaImageSearch<'_>) -> WallpaperResult<NasaImage> {
     let request_url = format!(
         "{base_url}?media_type=image&q={q}&center={center}&location={location}&nasa_id={nasa_id}&photographer={photographer}&title={title}&year_start={year_start}&year_end={year_end}",
-        base_url = base_url,
-        q = q,
-        center = center,
-        location = location,
-        nasa_id = nasa_id,
-        photographer = photographer,
-        title = title,
-        year_start = year_start,
-        year_end = year_end
+        base_url = search.base_url,
+        q = search.q,
+        center = search.center,
+        location = search.location,
+        nasa_id = search.nasa_id,
+        photographer = search.photographer,
+        title = search.title,
+        year_start = search.year_start,
+        year_end = search.year_end
     );
 
     let search = fetch_nasa_image_json(&request_url)?;

@@ -305,8 +305,8 @@ fn main() {
                 .map(|s| s.as_str())
                 .unwrap_or(&est_year_str);
 
-            let nasa_image = match get_nasa_image(
-                NASA_IMAGE_API_URL,
+            let nasa_image = match get_nasa_image(&NasaImageSearch {
+                base_url: NASA_IMAGE_API_URL,
                 q,
                 center,
                 location,
@@ -315,7 +315,7 @@ fn main() {
                 title,
                 year_start,
                 year_end,
-            ) {
+            }) {
                 Ok(nasa_image) => nasa_image,
                 Err(err) => {
                     eprintln!("{}", format!("Error: {}", err).red());

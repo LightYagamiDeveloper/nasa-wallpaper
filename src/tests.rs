@@ -358,7 +358,17 @@ fn cli_hides_unsplash_from_help() {
 /// Searches `server` with only a query set.
 fn search_nasa_image(server: &mockito::Server) -> WallpaperResult<NasaImage> {
     let base = format!("{}/search", server.url());
-    get_nasa_image(&base, "q", "", "", "", "", "", "1900", "2026")
+    get_nasa_image(&NasaImageSearch {
+        base_url: &base,
+        q: "q",
+        center: "",
+        location: "",
+        nasa_id: "",
+        photographer: "",
+        title: "",
+        year_start: "1900",
+        year_end: "2026",
+    })
 }
 
 /// Mocks a search with `num_hits` results: like the real API, the search without
@@ -477,17 +487,17 @@ fn get_nasa_image_fails_on_unexpected_responses() {
 
 #[test]
 fn get_nasa_image_fails_when_server_is_unreachable() {
-    let result = get_nasa_image(
-        "http://127.0.0.1:1",
-        "q",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "1900",
-        "2026",
-    );
+    let result = get_nasa_image(&NasaImageSearch {
+        base_url: "http://127.0.0.1:1",
+        q: "q",
+        center: "",
+        location: "",
+        nasa_id: "",
+        photographer: "",
+        title: "",
+        year_start: "1900",
+        year_end: "2026",
+    });
     assert!(result.is_err());
 }
 
