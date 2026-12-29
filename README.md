@@ -2,12 +2,7 @@
 
 > Basato su nasa-wallpaper di David Población Criado (davidpob99) (https://github.com/davidpob99/nasa-wallpaper), licenza Apache-2.0. Questo repo è la copia standalone mantenuta da Light Yagami.
 
-![GitHub Release](https://img.shields.io/github/v/release/davidpob99/nasa-wallpaper)
-![Crates.io Version](https://img.shields.io/crates/v/nasa-wallpaper)
-![AUR Version](https://img.shields.io/aur/version/nasa-wallpaper)
-![GitHub Downloads](https://img.shields.io/github/downloads/davidpob99/nasa-wallpaper/total)
-![License](https://img.shields.io/github/license/davidpob99/nasa-wallpaper)
-[![CI](https://github.com/LightYagamiDeveloper/nasa-wallpaper/actions/workflows/ci.yml/badge.svg)](https://github.com/LightYagamiDeveloper/nasa-wallpaper/actions/workflows/ci.yml)
+![Linguaggio](https://img.shields.io/badge/Linguaggio-Rust-dea584) ![Licenza](https://img.shields.io/badge/Licenza-Apache--2.0-blue) ![CI](https://img.shields.io/github/actions/workflow/status/LightYagamiDeveloper/nasa-wallpaper/ci.yml?branch=master&label=CI) ![Versione](https://img.shields.io/badge/Versione-2.1.3-blue)
 
 Strumento leggero che imposta come sfondo del desktop un'immagine NASA. Le sorgenti disponibili sono:
 
