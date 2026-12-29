@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "metadata": {
+    "source": "local",
+    "provider": null,
+    "organization": null,
+    "repositoryId": null,
+    "repositoryName": null,
+    "createdAt": "2026-12-27T20:51:43.284Z",
+    "updatedAt": "2026-12-27T20:51:43.284Z",
+    "languages": [
+      "Markdown",
+      "Ruby",
+      "Rust",
+      "YAML"
+    ]
+  },
+  "tools": [],
+  "exclude": []
+}
